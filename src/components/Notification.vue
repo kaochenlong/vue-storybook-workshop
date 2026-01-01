@@ -1,26 +1,52 @@
 <script setup lang="ts">
-// TODO: 定義 Props 介面
-// - type?: 'info' | 'success' | 'warning' | 'error'（通知類型）
-// - title?: string（通知標題）
-// - message: string（通知內容）
-// - closable?: boolean（是否可關閉）
+interface Props {
+  /** 通知類型 */
+  type?: 'info' | 'success' | 'warning' | 'error'
+  /** 通知標題 */
+  title?: string
+  /** 通知內容 */
+  message: string
+  /** 是否可關閉 */
+  closable?: boolean
+}
 
-// TODO: 使用 withDefaults 設定預設值
+const props = withDefaults(defineProps<Props>(), {
+  type: 'info',
+  title: '',
+  closable: false
+})
 
-// TODO: 定義 emit 事件（close）
+const emit = defineEmits<{
+  close: []
+}>()
 
-// TODO: 定義 typeConfig 物件（icon 和 color）
+const typeConfig = {
+  info: { icon: 'ℹ️', color: '#1ea7fd' },
+  success: { icon: '✓', color: '#4caf50' },
+  warning: { icon: '⚠', color: '#ff9800' },
+  error: { icon: '✕', color: '#e53935' }
+}
 </script>
 
 <template>
-  <div class="notification">
-    <!-- TODO: 加入動態 class 和 style -->
-    <span class="icon">ℹ️</span>
+  <div
+    class="notification"
+    :class="type"
+    :style="{ borderLeftColor: typeConfig[type].color }"
+  >
+    <span class="icon">{{ typeConfig[type].icon }}</span>
     <div class="content">
-      <!-- TODO: 條件顯示 title -->
-      <p class="message">通知訊息</p>
+      <strong v-if="title" class="title">{{ title }}</strong>
+      <p class="message">{{ message }}</p>
     </div>
-    <!-- TODO: 條件顯示關閉按鈕 -->
+    <button
+      v-if="closable"
+      class="close-btn"
+      aria-label="關閉"
+      @click="emit('close')"
+    >
+      ×
+    </button>
   </div>
 </template>
 
