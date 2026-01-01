@@ -1,20 +1,45 @@
 import type { Meta, StoryObj } from '@storybook/vue3'
 import Button from '../components/Button.vue'
 
-// TODO: 設定 meta（title, component, tags, argTypes）
-
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
-  component: Button
+  component: Button,
+  tags: ['autodocs'],
+  argTypes: {
+    size: {
+      control: { type: 'select' },
+      options: ['small', 'medium', 'large']
+    },
+    backgroundColor: { control: 'color' }
+  }
 }
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-// TODO: 建立不同的 Story variants
-// - Default
-// - Primary
-// - Large
-// - Small
+export const Default: Story = {
+  args: {
+    label: '按鈕'
+  }
+}
 
-export const Default: Story = {}
+export const Primary: Story = {
+  args: {
+    label: '主要按鈕',
+    primary: true
+  }
+}
+
+export const Large: Story = {
+  args: {
+    label: '大按鈕',
+    size: 'large'
+  }
+}
+
+export const Small: Story = {
+  args: {
+    label: '小按鈕',
+    size: 'small'
+  }
+}

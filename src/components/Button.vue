@@ -1,26 +1,49 @@
 <script setup lang="ts">
-// TODO: 定義 Props 介面
-// - label: string (按鈕文字)
-// - primary?: boolean (是否為主要按鈕)
-// - size?: 'small' | 'medium' | 'large'
-// - backgroundColor?: string
+import { computed } from 'vue'
 
-// TODO: 使用 withDefaults 設定預設值
+interface Props {
+  /** 按鈕上顯示的文字 */
+  label: string
+  /** 是否為主要按鈕 */
+  primary?: boolean
+  /** 按鈕尺寸 */
+  size?: 'small' | 'medium' | 'large'
+  /** 背景顏色 */
+  backgroundColor?: string
+}
 
-// TODO: 定義 emit 事件 (click)
+const props = withDefaults(defineProps<Props>(), {
+  primary: false,
+  size: 'medium'
+})
 
-// TODO: 使用 computed 建立 classes 和 style
+const emit = defineEmits<{
+  click: [event: MouseEvent]
+}>()
+
+const classes = computed(() => [
+  'btn',
+  `btn--${props.size}`,
+  { 'btn--primary': props.primary }
+])
+
+const style = computed(() =>
+  props.backgroundColor ? { backgroundColor: props.backgroundColor } : {}
+)
 </script>
 
 <template>
-  <!-- TODO: 實作按鈕模板 -->
-  <button type="button">
-    Button
+  <button
+    type="button"
+    :class="classes"
+    :style="style"
+    @click="emit('click', $event)"
+  >
+    {{ label }}
   </button>
 </template>
 
 <style scoped>
-/* TODO: 加入按鈕樣式 */
 .btn {
   font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-weight: 700;
@@ -29,5 +52,27 @@
   cursor: pointer;
   display: inline-block;
   line-height: 1;
+  color: #333;
+  background-color: #e0e0e0;
+}
+
+.btn--primary {
+  color: white;
+  background-color: #1ea7fd;
+}
+
+.btn--small {
+  font-size: 12px;
+  padding: 10px 16px;
+}
+
+.btn--medium {
+  font-size: 14px;
+  padding: 11px 20px;
+}
+
+.btn--large {
+  font-size: 16px;
+  padding: 12px 24px;
 }
 </style>
