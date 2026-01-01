@@ -11,8 +11,7 @@ const config: StorybookConfig = {
   framework: {
     name: '@storybook/vue3-vite',
     options: {
-      // TODO: 設定 docgen: 'vue-component-meta'
-      // 這會自動從 Vue 元件擷取 props、events、slots 資訊
+      docgen: 'vue-component-meta'
     }
   }
 }
