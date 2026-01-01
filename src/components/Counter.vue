@@ -1,24 +1,31 @@
 <script setup lang="ts">
-// TODO: 匯入 ref
-// import { ref } from 'vue'
+import { ref } from 'vue'
 
-// TODO: 定義 Props 介面
-// - initialValue?: number（計數器初始值）
+/** 計數器的初始值 */
+interface Props {
+  initialValue?: number
+}
 
-// TODO: 使用 withDefaults 設定預設值
+const props = withDefaults(defineProps<Props>(), {
+  initialValue: 0
+})
 
-// TODO: 建立響應式的 count
+const count = ref(props.initialValue)
 
-// TODO: 實作 increment 和 decrement 函式
+function increment() {
+  count.value++
+}
+
+function decrement() {
+  count.value--
+}
 </script>
 
 <template>
   <div class="counter">
-    <!-- TODO: 實作計數器模板 -->
-    <!-- 減少按鈕、顯示數值、增加按鈕 -->
-    <button class="counter__btn">減少</button>
-    <span class="counter__value">0</span>
-    <button class="counter__btn">增加</button>
+    <button class="counter__btn" @click="decrement">減少</button>
+    <span class="counter__value">{{ count }}</span>
+    <button class="counter__btn" @click="increment">增加</button>
   </div>
 </template>
 
