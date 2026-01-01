@@ -1,20 +1,43 @@
 <script setup lang="ts">
-// TODO: 定義 props
-// - modelValue: string
-// - placeholder: string
-// - disabled: boolean
-// - error: string
+interface Props {
+  /** 輸入框的值 */
+  modelValue?: string
+  /** placeholder 文字 */
+  placeholder?: string
+  /** 是否禁用 */
+  disabled?: boolean
+  /** 錯誤訊息 */
+  error?: string
+}
 
-// TODO: 定義 emits
-// - update:modelValue
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: '',
+  placeholder: '',
+  disabled: false,
+  error: ''
+})
 
-// TODO: 實作 handleInput 函式
+const emit = defineEmits<{
+  'update:modelValue': [value: string]
+}>()
+
+function handleInput(event: Event) {
+  const target = event.target as HTMLInputElement
+  emit('update:modelValue', target.value)
+}
 </script>
 
 <template>
-  <!-- TODO: 實作 template -->
   <div class="text-input">
-    <input type="text" />
+    <input
+      type="text"
+      :value="modelValue"
+      :placeholder="placeholder"
+      :disabled="disabled"
+      :class="{ 'has-error': error }"
+      @input="handleInput"
+    />
+    <span v-if="error" class="error-message">{{ error }}</span>
   </div>
 </template>
 
@@ -29,6 +52,11 @@
 
 .text-input input.has-error {
   border-color: #e53935;
+}
+
+.text-input input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
 }
 
 .error-message {
