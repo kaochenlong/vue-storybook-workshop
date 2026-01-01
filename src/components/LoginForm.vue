@@ -1,30 +1,60 @@
 <script setup lang="ts">
-// TODO: 匯入 ref
-// import { ref } from 'vue'
+import { ref } from 'vue'
 
-// TODO: 定義 emit 事件
-// - submit: [data: { email: string; password: string }]
+const emit = defineEmits<{
+  submit: [data: { email: string; password: string }]
+}>()
 
-// TODO: 建立響應式的 email、password、errors
+const email = ref('')
+const password = ref('')
+const errors = ref<{ email?: string; password?: string }>({})
 
-// TODO: 實作 validate 函式（驗證必填欄位）
+function validate() {
+  errors.value = {}
 
-// TODO: 實作 handleSubmit 函式
+  if (!email.value) {
+    errors.value.email = '請輸入電子郵件'
+  }
+
+  if (!password.value) {
+    errors.value.password = '請輸入密碼'
+  }
+
+  return Object.keys(errors.value).length === 0
+}
+
+function handleSubmit() {
+  if (validate()) {
+    emit('submit', {
+      email: email.value,
+      password: password.value
+    })
+  }
+}
 </script>
 
 <template>
-  <form class="login-form">
-    <!-- TODO: 加入 @submit.prevent="handleSubmit" -->
+  <form class="login-form" @submit.prevent="handleSubmit">
     <div class="form-group">
       <label for="email">電子郵件</label>
-      <input id="email" type="email" />
-      <!-- TODO: v-model 綁定、錯誤樣式、錯誤訊息 -->
+      <input
+        id="email"
+        v-model="email"
+        type="email"
+        :class="{ 'has-error': errors.email }"
+      />
+      <span v-if="errors.email" class="error">{{ errors.email }}</span>
     </div>
 
     <div class="form-group">
       <label for="password">密碼</label>
-      <input id="password" type="password" />
-      <!-- TODO: v-model 綁定、錯誤樣式、錯誤訊息 -->
+      <input
+        id="password"
+        v-model="password"
+        type="password"
+        :class="{ 'has-error': errors.password }"
+      />
+      <span v-if="errors.password" class="error">{{ errors.password }}</span>
     </div>
 
     <button type="submit" class="submit-btn">登入</button>
