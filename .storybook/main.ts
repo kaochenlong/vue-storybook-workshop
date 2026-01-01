@@ -6,20 +6,19 @@ const config: StorybookConfig = {
     '@chromatic-com/storybook',
     '@storybook/addon-vitest',
     '@storybook/addon-a11y',
-    '@storybook/addon-docs'
-    // TODO: 安裝並加入 '@storybook/addon-mcp'
+    '@storybook/addon-docs',
+    '@storybook/addon-mcp'
   ],
   framework: {
     name: '@storybook/vue3-vite',
     options: {
       docgen: 'vue-component-meta'
     }
+  },
+  features: {
+    experimentalComponentsManifest: true,
+    experimentalCodeExamples: true
   }
-  // TODO: 加入 features 設定
-  // features: {
-  //   experimentalComponentsManifest: true,
-  //   experimentalCodeExamples: true
-  // }
 }
 
 export default config
