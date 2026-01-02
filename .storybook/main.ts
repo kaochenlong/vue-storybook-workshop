@@ -7,6 +7,7 @@ const config: StorybookConfig = {
     '@storybook/addon-vitest',
     '@storybook/addon-a11y',
     '@storybook/addon-docs'
+    // TODO: 安裝並加入 '@storybook/addon-mcp'
   ],
   framework: {
     name: '@storybook/vue3-vite',
@@ -14,6 +15,11 @@ const config: StorybookConfig = {
       docgen: 'vue-component-meta'
     }
   }
+  // TODO: 加入 features 設定
+  // features: {
+  //   experimentalComponentsManifest: true,
+  //   experimentalCodeExamples: true
+  // }
 }
 
 export default config
